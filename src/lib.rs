@@ -67,12 +67,12 @@ impl OpenDALConfigurator {
     /// every subdirectory.
     fn build_operator(&self, max_retries: usize) -> Result<Operator, opendal::Error> {
         let op = match self {
-            Self::File(config) => Operator::new(config.clone().into_builder())?.finish(),
+            Self::File(config) => Operator::new(config.clone().into_builder())?,
             Self::S3 {
                 credentials,
                 bucket,
                 root,
-            } => Operator::new(credentials.opendal_builder(bucket, root))?.finish(),
+            } => Operator::new(credentials.opendal_builder(bucket, root))?,
         };
 
         Ok(op.layer(RetryLayer::new().with_max_times(max_retries)))
@@ -1078,17 +1078,18 @@ mod tests {
     use super::*;
     use config::TimestampPolicy;
     use jiff::Timestamp;
+    use rattler_conda_types::package::BuildString;
     use rattler_conda_types::{
         MatchSpec, PackageName, ParseStrictness, ParseStrictnessWithNameMatcher, Version,
         utils::TimestampMs,
     };
-    use std::{collections::BTreeSet, str::FromStr};
+    use std::collections::BTreeSet;
 
     fn record(name: &str) -> PackageRecord {
         PackageRecord::new(
             PackageName::new_unchecked(name),
-            Version::from_str("1.0").unwrap(),
-            "0".to_string(),
+            Version::from_str("1.0", ParseStrictness::Strict).unwrap(),
+            BuildString::new_unchecked("0"),
         )
     }
 
