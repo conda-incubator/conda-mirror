@@ -43,9 +43,9 @@ jobs:
           - target: aarch64-pc-windows-msvc
             os: windows-11-arm
           - target: aarch64-apple-darwin
-            os: macos-latest
+            os: macos-15
           - target: x86_64-apple-darwin
-            os: macos-latest
+            os: macos-15
     steps:
       - name: Checkout source code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
