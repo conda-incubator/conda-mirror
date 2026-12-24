@@ -289,7 +289,7 @@ impl TimeCutoff {
                     CutoffBound::ExcludeNewer => date.tomorrow()?,
                     CutoffBound::ExcludeOlder => date,
                 };
-                Ok(date.to_zoned(TimeZone::UTC)?.timestamp())
+                Ok(date.to_zoned_datetime(TimeZone::UTC)?.timestamp())
             }
             Self::Timestamp(timestamp) => Ok(timestamp),
         }
@@ -516,7 +516,7 @@ mod tests {
 
     fn utc(year: i16, month: i8, day: i8) -> Timestamp {
         jiff::civil::date(year, month, day)
-            .to_zoned(TimeZone::UTC)
+            .to_zoned_datetime(TimeZone::UTC)
             .unwrap()
             .timestamp()
     }
